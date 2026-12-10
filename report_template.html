@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI QA Agent | Execution Report</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #cbd5e1;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0f172a0d;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .card h2 {
+            font-size: 32px;
+            margin-top: 8px;
+        }
+
+        .total { color: #2563eb; }
+        .completed { color: #059669; }
+        .errors { color: #dc2626; }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px #0f172a0d;
+        }
+
+        .section h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-completed {
+            background: #d1fae5;
+            color: #047857;
+        }
+
+        .status-error {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .status-blocked {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .suggestion {
+            color: #475569;
+            min-width: 250px;
+        }
+
+        .ai-box {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 20px;
+            border-radius: 8px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            padding: 15px;
+        }
+
+        @media (max-width: 750px) {
+            body { padding: 15px; }
+            .cards { grid-template-columns: 1fr; }
+            .section { overflow-x: auto; }
+            table { min-width: 750px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>AI QA Agent</h1>
+        <p>Automated Test Execution Report</p>
+        <p>Generated: {{DATE}}</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <p>Total Scenarios</p>
+            <h2 class="total">{{TOTAL}}</h2>
+        </div>
+
+        <div class="card">
+            <p>Execution Completed</p>
+            <h2 class="completed">{{COMPLETED}}</h2>
+        </div>
+
+        <div class="card">
+            <p>Execution Errors</p>
+            <h2 class="errors">{{ERRORS}}</h2>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Scenario Execution Details</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario ID</th>
+                    <th>Scenario Name</th>
+                    <th>Status</th>
+                    <th>AI Suggestion</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {{ROWS}}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>AI Overall Analysis</h2>
+        <div class="ai-box">{{AI_SUMMARY}}</div>
+    </div>
+
+    <div class="footer">
+        Generated automatically by AI QA Agent
+    </div>
+
+</div>
+</body>
+</html>

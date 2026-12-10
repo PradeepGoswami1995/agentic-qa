@@ -1,0 +1,24 @@
+
+# Virtual Environment
+.venv/
+venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Environment Variables and Secrets
+.env
+.env.*
+
+# Generated Test Reports
+reports/
+test-results/
+playwright-report/
+
+# Screenshots and Videos
+screenshots/
+videos/
+
+# IDE Settings
+.vscode/
