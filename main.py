@@ -1,4 +1,6 @@
+
 import json
+
 from order_automation import create_repair_order
 from base_agent import BaseAgent
 from report_generator import generate_report
@@ -24,10 +26,13 @@ agent.create_test_plan(requirement)
 ai_scenarios = agent.generate_test_scenarios(requirement)
 
 print("\nTotal AI Scenarios:", len(ai_scenarios))
+
+
+# 5. Initialize Execution Results
 results = []
 
 
-# 5. Execute AI Generated Test Scenarios
+# 6. Execute AI Generated Test Scenarios
 for scenario in ai_scenarios:
 
     print("\n--------------------------------")
@@ -36,37 +41,61 @@ for scenario in ai_scenarios:
     print("--------------------------------")
 
     test_data = scenario["test_data"]
+
+    # Initialize Result
     result = {
         "id": scenario["id"],
         "name": scenario["name"],
         "status": "ERROR",
-        "error": ""}
+        "message": "",
+        "evidence": "",
+        "error": ""
+    }
 
     try:
-        create_repair_order(test_data)
 
-        result["status"] = "COMPLETED"
-        print("Execution Completed:", scenario["id"])
+        # Execute Playwright Automation
+        automation_result = create_repair_order(test_data)
+
+        # Capture Automation Result
+        result["status"] = automation_result["status"]
+        result["message"] = automation_result["message"]
+        result["evidence"] = automation_result["evidence"]
+        result["error"] = automation_result["error"]
+
+        print("Execution Status:", result["status"])
 
     except Exception as e:
+
         result["status"] = "ERROR"
         result["error"] = str(e)
 
         print("Execution Failed:", scenario["id"])
         print("Error:", e)
+
+    # Store Result
     results.append(result)
 
+
+# 7. Display Execution Results
 print("\n========== EXECUTION RESULTS ==========")
 
 for result in results:
-    print(result)
+    print(json.dumps(result, indent=4))
 
-# 6. Analyze Results
-agent.analyze_results(json.dumps(results, indent=2))
+
+# 8. Analyze Results
+agent.analyze_results(
+    json.dumps(results, indent=2)
+)
+
+
+# 9. Generate HTML Report
 generate_report(
     results,
     {},
     "AI analysis will be added here."
 )
+
 
 print("\n========== AGENT FINISHED ==========")

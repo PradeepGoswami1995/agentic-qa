@@ -1,8 +1,8 @@
 
 from pathlib import Path
 from datetime import datetime
-import webbrowser
 import html
+import os
 
 
 def generate_report(results, ai_suggestions, ai_summary):
@@ -61,11 +61,16 @@ def generate_report(results, ai_suggestions, ai_summary):
         """
 
     # 4. Replace template placeholders
-    report = template.replace("{{DATE}}", datetime.now().strftime("%d-%m-%Y %H:%M:%S"))
+    report = template.replace(
+        "{{DATE}}",
+        datetime.now().strftime("%d-%m-%Y %H:%M:%S")
+    )
+
     report = report.replace("{{TOTAL}}", str(total))
     report = report.replace("{{COMPLETED}}", str(completed))
     report = report.replace("{{ERRORS}}", str(errors))
     report = report.replace("{{ROWS}}", rows)
+
     report = report.replace(
         "{{AI_SUMMARY}}",
         html.escape(str(ai_summary))
@@ -78,8 +83,12 @@ def generate_report(results, ai_suggestions, ai_summary):
     report_path = report_folder / "execution_report.html"
     report_path.write_text(report, encoding="utf-8")
 
-    # 6. Open report in browser
-    webbrowser.open(report_path.resolve().as_uri())
-
     print("\nHTML Report Generated Successfully!")
-    print("Report Location:", report_path)
+    print("Report Location:", report_path.resolve())
+
+    # 6. Open report in default browser
+    os.startfile(str(report_path.resolve()))
+
+    print("Report opening requested successfully!")
+
+
